@@ -1,0 +1,106 @@
+qid,query_lang,system,P3,P5,unlabelled_top5,cross_lang_relevant_top5
+q01,en,Keyword (BM25),0.6666666666666666,0.4,0.4,0
+q01,en,Nyay Khoj v1 (meaning only),0.3333333333333333,0.2,0.0,0
+q01,en,Nyay Khoj v2 (topic check),0.3333333333333333,0.4,0.0,1
+q02,en,Keyword (BM25),1.0,0.6,0.4,0
+q02,en,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,2
+q02,en,Nyay Khoj v2 (topic check),1.0,1.0,0.0,2
+q03,en,Keyword (BM25),1.0,0.6,0.4,0
+q03,en,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,2
+q03,en,Nyay Khoj v2 (topic check),1.0,1.0,0.0,2
+q04,en,Keyword (BM25),0.6666666666666666,0.4,0.4,0
+q04,en,Nyay Khoj v1 (meaning only),1.0,0.6,0.2,1
+q04,en,Nyay Khoj v2 (topic check),1.0,0.6,0.0,1
+q05,en,Keyword (BM25),1.0,0.6,0.4,0
+q05,en,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,1
+q05,en,Nyay Khoj v2 (topic check),1.0,1.0,0.0,0
+q06,en,Keyword (BM25),1.0,0.8,0.2,0
+q06,en,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.0,3
+q06,en,Nyay Khoj v2 (topic check),1.0,0.8,0.2,3
+q07,en,Keyword (BM25),1.0,0.8,0.2,0
+q07,en,Nyay Khoj v1 (meaning only),1.0,0.8,0.2,1
+q07,en,Nyay Khoj v2 (topic check),1.0,1.0,0.0,1
+q08,en,Keyword (BM25),1.0,0.6,0.4,0
+q08,en,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.2,0
+q08,en,Nyay Khoj v2 (topic check),1.0,0.6,0.2,0
+q09,hi,Keyword (BM25),1.0,0.6,0.4,0
+q09,hi,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,5
+q09,hi,Nyay Khoj v2 (topic check),1.0,1.0,0.0,5
+q10,hi,Keyword (BM25),0.6666666666666666,0.6,0.2,0
+q10,hi,Nyay Khoj v1 (meaning only),0.6666666666666666,0.8,0.0,2
+q10,hi,Nyay Khoj v2 (topic check),1.0,0.6,0.4,2
+q11,hi,Keyword (BM25),1.0,0.8,0.2,0
+q11,hi,Nyay Khoj v1 (meaning only),1.0,0.6,0.4,1
+q11,hi,Nyay Khoj v2 (topic check),1.0,1.0,0.0,2
+q12,hi,Keyword (BM25),0.6666666666666666,0.4,0.4,0
+q12,hi,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.0,1
+q12,hi,Nyay Khoj v2 (topic check),1.0,0.6,0.0,1
+q13,hi,Keyword (BM25),1.0,0.8,0.2,0
+q13,hi,Nyay Khoj v1 (meaning only),1.0,0.8,0.2,0
+q13,hi,Nyay Khoj v2 (topic check),1.0,0.8,0.2,1
+q14,hi,Keyword (BM25),1.0,0.6,0.4,0
+q14,hi,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,2
+q14,hi,Nyay Khoj v2 (topic check),1.0,1.0,0.0,2
+q15,hi,Keyword (BM25),1.0,0.6,0.4,0
+q15,hi,Nyay Khoj v1 (meaning only),0.3333333333333333,0.4,0.0,0
+q15,hi,Nyay Khoj v2 (topic check),0.6666666666666666,0.4,0.0,0
+q16,hi,Keyword (BM25),0.0,0.0,0.2,0
+q16,hi,Nyay Khoj v1 (meaning only),0.0,0.2,0.0,1
+q16,hi,Nyay Khoj v2 (topic check),0.3333333333333333,0.2,0.0,1
+q17,hinglish,Keyword (BM25),0.0,0.0,0.0,0
+q17,hinglish,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,4
+q17,hinglish,Nyay Khoj v2 (topic check),1.0,1.0,0.0,4
+q18,hinglish,Keyword (BM25),0.0,0.0,0.4,0
+q18,hinglish,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.0,1
+q18,hinglish,Nyay Khoj v2 (topic check),0.6666666666666666,0.8,0.0,2
+q19,hinglish,Keyword (BM25),0.6666666666666666,0.4,0.4,2
+q19,hinglish,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.0,3
+q19,hinglish,Nyay Khoj v2 (topic check),0.6666666666666666,0.6,0.0,3
+q20,hinglish,Keyword (BM25),0.0,0.0,0.4,0
+q20,hinglish,Nyay Khoj v1 (meaning only),0.0,0.2,0.0,1
+q20,hinglish,Nyay Khoj v2 (topic check),0.3333333333333333,0.2,0.0,1
+q21,hinglish,Keyword (BM25),0.0,0.0,0.0,0
+q21,hinglish,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.0,1
+q21,hinglish,Nyay Khoj v2 (topic check),1.0,1.0,0.0,2
+q22,hinglish,Keyword (BM25),0.0,0.0,0.0,0
+q22,hinglish,Nyay Khoj v1 (meaning only),0.6666666666666666,0.4,0.2,0
+q22,hinglish,Nyay Khoj v2 (topic check),0.6666666666666666,0.6,0.0,1
+q23,hinglish,Keyword (BM25),1.0,0.8,0.2,4
+q23,hinglish,Nyay Khoj v1 (meaning only),0.6666666666666666,0.6,0.0,2
+q23,hinglish,Nyay Khoj v2 (topic check),0.6666666666666666,0.6,0.0,2
+q24,hinglish,Keyword (BM25),0.0,0.0,0.0,0
+q24,hinglish,Nyay Khoj v1 (meaning only),0.3333333333333333,0.2,0.2,1
+q24,hinglish,Nyay Khoj v2 (topic check),1.0,1.0,0.0,4
+q25,ta,Keyword (BM25),1.0,0.8,0.2,0
+q25,ta,Nyay Khoj v1 (meaning only),1.0,0.8,0.2,2
+q25,ta,Nyay Khoj v2 (topic check),1.0,1.0,0.0,2
+q26,ta,Keyword (BM25),0.0,0.0,0.0,0
+q26,ta,Nyay Khoj v1 (meaning only),1.0,0.6,0.2,3
+q26,ta,Nyay Khoj v2 (topic check),1.0,0.6,0.4,3
+q27,te,Keyword (BM25),1.0,0.6,0.4,0
+q27,te,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,5
+q27,te,Nyay Khoj v2 (topic check),1.0,1.0,0.0,4
+q28,te,Keyword (BM25),0.0,0.0,0.4,0
+q28,te,Nyay Khoj v1 (meaning only),0.3333333333333333,0.2,0.0,1
+q28,te,Nyay Khoj v2 (topic check),0.3333333333333333,0.4,0.0,2
+q29,mr,Keyword (BM25),1.0,0.8,0.2,0
+q29,mr,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,2
+q29,mr,Nyay Khoj v2 (topic check),1.0,1.0,0.0,0
+q30,mr,Keyword (BM25),0.3333333333333333,0.2,0.4,0
+q30,mr,Nyay Khoj v1 (meaning only),1.0,0.6,0.0,3
+q30,mr,Nyay Khoj v2 (topic check),1.0,0.8,0.0,4
+q31,hi,Keyword (BM25),0.3333333333333333,0.2,0.4,0
+q31,hi,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,0
+q31,hi,Nyay Khoj v2 (topic check),0.3333333333333333,0.6,0.0,0
+q32,hi,Keyword (BM25),0.3333333333333333,0.4,0.2,0
+q32,hi,Nyay Khoj v1 (meaning only),0.0,0.0,0.0,0
+q32,hi,Nyay Khoj v2 (topic check),1.0,0.8,0.0,1
+q33,hinglish,Keyword (BM25),0.0,0.0,0.0,0
+q33,hinglish,Nyay Khoj v1 (meaning only),1.0,1.0,0.0,0
+q33,hinglish,Nyay Khoj v2 (topic check),1.0,1.0,0.0,0
+q34,en,Keyword (BM25),0.3333333333333333,0.2,0.4,0
+q34,en,Nyay Khoj v1 (meaning only),0.0,0.0,0.0,0
+q34,en,Nyay Khoj v2 (topic check),1.0,1.0,0.0,5
+q35,en,Keyword (BM25),1.0,0.6,0.4,0
+q35,en,Nyay Khoj v1 (meaning only),1.0,0.6,0.2,2
+q35,en,Nyay Khoj v2 (topic check),0.6666666666666666,0.8,0.0,2

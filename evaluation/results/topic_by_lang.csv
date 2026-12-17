@@ -1,0 +1,19 @@
+system,query_lang,P3,P5,unlabelled_top5,cross_lang_relevant_top5
+Keyword (BM25),en,0.867,0.56,0.36,0.0
+Keyword (BM25),hi,0.7,0.5,0.3,0.0
+Keyword (BM25),hinglish,0.185,0.133,0.156,0.667
+Keyword (BM25),mr,0.667,0.5,0.3,0.0
+Keyword (BM25),ta,0.5,0.4,0.1,0.0
+Keyword (BM25),te,0.5,0.3,0.4,0.0
+Nyay Khoj v1 (meaning only),en,0.767,0.64,0.08,1.2
+Nyay Khoj v1 (meaning only),hi,0.667,0.64,0.06,1.2
+Nyay Khoj v1 (meaning only),hinglish,0.63,0.578,0.044,1.444
+Nyay Khoj v1 (meaning only),mr,1.0,0.8,0.0,2.5
+Nyay Khoj v1 (meaning only),ta,1.0,0.7,0.2,2.5
+Nyay Khoj v1 (meaning only),te,0.667,0.6,0.0,3.0
+Nyay Khoj v2 (topic check),en,0.9,0.82,0.04,1.7
+Nyay Khoj v2 (topic check),hi,0.833,0.7,0.06,1.5
+Nyay Khoj v2 (topic check),hinglish,0.778,0.756,0.0,2.111
+Nyay Khoj v2 (topic check),mr,1.0,0.9,0.0,2.0
+Nyay Khoj v2 (topic check),ta,1.0,0.8,0.2,2.5
+Nyay Khoj v2 (topic check),te,0.667,0.7,0.0,3.0

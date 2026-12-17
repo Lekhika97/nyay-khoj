@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Nyay Khoj</title>
+  <meta name="description" content="What Nyay Khoj collects and how it is used.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="privacy">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="container reading">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy</h1>
+      <p>Nyay Khoj has no accounts, no cookies and no tracking. Here is exactly what happens to your searches.</p>
+    </div></section>
+    <div class="container reading prose">
+
+      <p class="updated">Last updated: 17 December 2026</p>
+
+      <h2>What we collect</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Data</th><th>Why</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr><td>The text of your search or pasted passage</td><td>Sent from our server to BharatGen’s Param 2 Embedding service to compute its meaning, then compared with the judgments</td><td>We keep a one-way fingerprint (hash) of the text and its numerical representation so repeat searches are fast — not the text itself. On the hosted demo this cache is cleared whenever the server restarts</td></tr>
+          <tr><td>Your IP address</td><td>Held in memory only, to limit how many searches one visitor can run per minute</td><td>About one minute; never written to disk</td></tr>
+          <tr><td>Usage counters</td><td>A log of when the model was called, how many texts and how many tokens — not the text itself — to track usage limits</td><td>Until the server restarts</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>No accounts, sign-ups or cookies.</li>
+        <li>No analytics, advertising or tracking scripts.</li>
+        <li>We do not sell or share your searches, other than sending the search text to the embedding service as described above.</li>
+      </ul>
+
+      <h2>Third parties</h2>
+      <ul>
+        <li><b>BharatGen Param 2 Embedding</b> receives the text of new searches to compute embeddings.</li>
+        <li><b>Google Fonts</b> serves the typefaces; your browser requests them directly from Google.</li>
+        <li><b>The hosting provider</b> may keep standard server logs (such as IP address and time of request).</li>
+        <li>Links to judgment PDFs open files hosted on the AWS Open Data Registry.</li>
+      </ul>
+
+      <h2>Please don’t enter personal data</h2>
+      <p>Describe legal issues in general terms. Do not type names, case numbers of private matters, phone numbers or other personal or confidential details into the search box.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: see <a href="/contact">Contact &amp; socials</a>.</p>
+
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/static/site.js"></script>
+
+</body>
+</html>

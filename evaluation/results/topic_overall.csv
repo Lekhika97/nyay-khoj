@@ -1,0 +1,4 @@
+system,P3,P5,unlabelled_top5,cross_lang_relevant_top5,strong_labels,strong_relevant,strong_fully_relevant
+Keyword (BM25),0.59,0.406,0.274,0.171,,,
+Nyay Khoj v1 (meaning only),0.724,0.634,0.063,1.514,61.0,0.967,0.852
+Nyay Khoj v2 (topic check),0.848,0.766,0.04,1.886,130.0,0.885,0.692

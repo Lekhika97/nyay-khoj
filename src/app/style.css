@@ -1,0 +1,92 @@
+/* Nyay Khoj — visual system
+   Layout: one centred reading column; result cards with a language spine on the left.
+   Palette: ink-slate text on cool paper, court-green accent, brass for match strength. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Oriya:wght@400;500&display=swap');
+
+:root {
+  --ink: #15212c;
+  --ink-2: #4a5866;
+  --paper: #f3f5f7;
+  --surface: #ffffff;
+  --rule: #dfe4e9;
+  --accent: #1f6b57;
+  --accent-soft: #e3f0ec;
+  --brass: #b07a2a;
+  --brass-soft: #f6ecdc;
+  --weak: #9aa5b1;
+  --f-display: 'Source Serif 4', Georgia, serif;
+  --f-body: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Gujarati',
+            'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Kannada',
+            'Noto Sans Oriya', system-ui, sans-serif;
+}
+
+html, body, [class*="css"], .stMarkdown, .stTextInput input, .stTextArea textarea, .stSelectbox, p, li {
+  font-family: var(--f-body);
+}
+.block-container { max-width: 1100px; padding-top: 1.6rem; }
+h1, h2, h3 { font-family: var(--f-display) !important; color: var(--ink); letter-spacing: -0.01em; }
+
+/* ---------- hero ---------- */
+.nk-hero { display: grid; gap: .5rem; padding: 1.4rem 0 1.1rem; border-bottom: 2px solid var(--ink); margin-bottom: 1rem; }
+.nk-eyebrow { font: 600 .78rem/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.nk-title { font: 700 2.3rem/1.12 var(--f-display); color: var(--ink); margin: 0; text-wrap: balance; }
+.nk-title em { font-style: normal; color: var(--accent); }
+.nk-sub { font-size: 1.02rem; color: var(--ink-2); max-width: 68ch; margin: 0; }
+.nk-stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.nk-stat { background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: .28rem .75rem;
+           font-size: .84rem; color: var(--ink-2); }
+.nk-stat b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.nk-banner { border-left: 4px solid var(--brass); background: var(--brass-soft); padding: .7rem .9rem; border-radius: 6px;
+             font-size: .9rem; color: var(--ink); margin: .4rem 0 .8rem; }
+.nk-banner.ok { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- result summary ---------- */
+.nk-found { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .6rem 0 .9rem; color: var(--ink-2); font-size: .92rem; }
+.nk-found b { color: var(--ink); }
+
+/* ---------- language badge ---------- */
+.nk-lang { display: inline-flex; align-items: center; gap: .35rem; padding: .16rem .55rem; border-radius: 4px;
+           font: 600 .76rem/1.4 var(--f-body); color: #fff; background: var(--c, #555); white-space: nowrap; }
+.nk-lang.small { font-size: .7rem; padding: .08rem .45rem; }
+
+/* ---------- result card ---------- */
+.nk-card { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+           padding: .95rem 1.1rem .9rem 1.25rem; margin-bottom: .2rem; overflow: hidden; }
+.nk-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--c, #555); }
+.nk-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.nk-ctitle { font: 600 1.06rem/1.35 var(--f-display); color: var(--ink); margin: .45rem 0 .15rem; }
+.nk-meta { font-size: .8rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.nk-snippet { font-size: .93rem; line-height: 1.65; color: #23303b; margin: .55rem 0 .5rem;
+              display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.nk-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .25rem 0 .45rem; }
+.nk-chip { font-size: .72rem; padding: .1rem .5rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2); }
+.nk-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .84rem; }
+.nk-links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.nk-links a:hover { text-decoration: underline; }
+
+/* ---------- match strength ---------- */
+.nk-strength { display: inline-flex; align-items: center; gap: .5rem; font-size: .76rem; color: var(--ink-2); }
+.nk-bar { width: 84px; height: 6px; background: var(--paper); border-radius: 99px; overflow: hidden; border: 1px solid var(--rule); }
+.nk-bar i { display: block; height: 100%; background: var(--brass); }
+.nk-strength.Strong b { color: var(--accent); } .nk-strength.Strong .nk-bar i { background: var(--accent); }
+.nk-strength.Weak b { color: var(--weak); } .nk-strength.Weak .nk-bar i { background: var(--weak); }
+
+/* ---------- compact list (similar / compare) ---------- */
+.nk-mini { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: baseline; padding: .45rem 0;
+           border-bottom: 1px dashed var(--rule); font-size: .86rem; }
+.nk-mini:last-child { border-bottom: 0; }
+.nk-mini .t { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nk-mini .s { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: .78rem; }
+.nk-coltitle { font: 600 .82rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: .3rem 0 .5rem; }
+
+/* ---------- how it works ---------- */
+.nk-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin: .6rem 0 1rem; }
+.nk-step { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: .7rem; font-size: .84rem; }
+.nk-step b { display: block; font: 600 .72rem/1.2 var(--f-body); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem; }
+@media (max-width: 800px) { .nk-flow { grid-template-columns: 1fr 1fr; } .nk-title { font-size: 1.8rem; } }
+
+/* ---------- streamlit tweaks ---------- */
+.stTabs [data-baseweb="tab-list"] { gap: 1.4rem; border-bottom: 1px solid var(--rule); }
+.stTabs [data-baseweb="tab"] { font-weight: 600; padding: .5rem 0; }
+div[data-testid="stExpander"] details { border-radius: 8px; border-color: var(--rule); }
+.nk-foot { margin-top: 2.5rem; padding-top: .8rem; border-top: 1px solid var(--rule); font-size: .78rem; color: var(--ink-2); }

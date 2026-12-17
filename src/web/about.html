@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Nyay Khoj</title>
+  <meta name="description" content="What Nyay Khoj is, who it is for, and how it works.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="container reading">
+      <p class="eyebrow">About</p>
+      <h1>Making Indian case law searchable in every language</h1>
+      <p>Nyay Khoj helps lawyers, legal-aid workers and citizens find relevant judgments by meaning — whatever language they were written in.</p>
+    </div></section>
+    <div class="container reading prose">
+
+      <h2>The problem</h2>
+      <p>Indian courts decide cases in English and in regional languages. District courts in Uttar Pradesh write orders in Hindi; courts in Tamil Nadu write in Tamil; the Supreme Court publishes official translations of its judgments in many Indian languages. Yet the search tools people rely on match exact English words, and district-court orders cannot be searched by their text at all.</p>
+      <p>The result: relevant law stays invisible across languages. A lawyer searching in English never finds the Hindi order on the same point; a Tamil-speaking advocate has to guess the right English legal terms.</p>
+
+      <h2>What Nyay Khoj does</h2>
+      <ul>
+        <li><b>Search in any language.</b> Describe the issue in English, Hindi, Hinglish (Hindi typed in English letters), Tamil, Telugu, Marathi and more. Results come back in every language, ranked by meaning.</li>
+        <li><b>Judgments and official translations together.</b> Supreme Court judgments sit alongside the court’s own translations, each linked to the authoritative English version.</li>
+        <li><b>District-court orders.</b> Original Hindi bail orders from Uttar Pradesh district courts, searchable from English, with the outcome shown.</li>
+        <li><b>Find similar judgments.</b> Pick any judgment, or paste text from one, and see where the same issue was decided — in other languages too.</li>
+        <li><b>Honest results.</b> Every result is a real judgment with a match-strength label. Nothing is generated or summarised by AI.</li>
+      </ul>
+
+      <h2>Who it is for</h2>
+      <ul>
+        <li>District-court lawyers, most of whom work in Hindi or a regional language</li>
+        <li>Legal-aid lawyers and paralegals serving clients whose records are in local languages</li>
+        <li>Litigants and citizens who want to see how cases like theirs were decided</li>
+        <li>Judges, judicial academies and researchers comparing decisions across courts</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p>Each judgment is represented by its headnote or opening passage. BharatGen’s <b>Param 2 Embedding</b> model turns that text — and your search — into a numerical representation of its meaning, so that the same legal idea lands in the same place whether it is written in English, Hindi or Tamil. Nyay Khoj then ranks judgments by how close they are to your search, applies your filters, and checks whether each judgment actually mentions what you searched for, in any language. A result is labelled <i>Strong</i> only when it does and closely matches the meaning; <i>Good</i> when it mentions the main topic; and <i>Related</i> when it is only similar in meaning. If the collection has nothing on your topic, Nyay Khoj tells you so.</p>
+      <p>Param 2 Embedding is the only AI model used. Text extraction, filters and the Hinglish dictionary are ordinary, deterministic code.</p>
+
+      <h2>How well it works</h2>
+      <p>Across 1,207 Supreme Court judgments with official translations in nine Indian languages, Nyay Khoj ranked the correct translation first about 72% of the time, compared with 2–3% for exact-word search. On 35 lawyer-style questions judged by people, 72% of its top five results were relevant, against 37% for exact-word search — and about two of every five top results were relevant judgments in a different language from the question.</p>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>The collection is a sample: Supreme Court judgments from 2022–2023 and their translations, and 500 district-court bail orders from Uttar Pradesh.</li>
+        <li>Each judgment is searched through its headnote or opening, not its full text.</li>
+        <li>Hindi typed in English letters is understood less well than Hindi in Devanagari.</li>
+        <li>Nyay Khoj is a research aid, not legal advice.</li>
+      </ul>
+
+      <h2>Built for the Embeddathon</h2>
+      <p>Nyay Khoj was built for the BharatGen Param 2 Embeddathon at Techfest, IIT Bombay, in December 2026. See <a href="/credits">Credits</a> for the data and tools that made it possible.</p>
+
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/static/site.js"></script>
+
+</body>
+</html>

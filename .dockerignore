@@ -1,0 +1,14 @@
+.env
+.venv
+.git
+data/raw
+data/processed
+data/index/embed_cache.sqlite
+__pycache__
+*.pyc
+src/tests
+docs
+src/app
+evaluation
+extra
+.streamlit

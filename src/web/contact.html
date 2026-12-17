@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & socials — Nyay Khoj</title>
+  <meta name="description" content="Get in touch with the Nyay Khoj team.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="contact">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="container reading">
+      <p class="eyebrow">Contact</p>
+      <h1>Contact &amp; socials</h1>
+      <p>Questions, feedback or collaboration ideas — we would love to hear from you.</p>
+    </div></section>
+    <div class="container reading prose">
+
+      <div class="link-cards" id="link-cards"></div>
+      <h2>Feedback that helps most</h2>
+      <ul>
+        <li>A search where the results were not relevant — tell us the search and what you expected.</li>
+        <li>Languages, courts or collections you would like to see added.</li>
+        <li>Legal-aid organisations interested in using or testing Nyay Khoj.</li>
+      </ul>
+      <p class="muted">Please do not send confidential case details.</p>
+
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/static/site.js"></script>
+  <script>
+    (function () {
+      var S = window.SITE, esc = function (v) { return String(v || "").replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); };
+      var items = [["GitHub", S.github, "Source code and documentation"], ["Email", S.email ? "mailto:" + S.email : "", S.email || "Email address"],
+                   ["LinkedIn", S.linkedin, "Team updates"], ["X", S.x, "News and updates"], ["Presentation", S.slides, "Project slides"]];
+      document.getElementById("link-cards").innerHTML = items.map(function (i) {
+        return i[1] ? '<a class="link-card" href="' + esc(i[1]) + '"' + (i[1].indexOf("mailto") === 0 ? "" : ' target="_blank" rel="noopener"') + '><b>' + i[0] + '</b><span>' + esc(i[2]) + '</span></a>'
+                    : '<div class="link-card disabled"><b>' + i[0] + '</b><span>Coming soon</span></div>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

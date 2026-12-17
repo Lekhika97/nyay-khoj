@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyay Khoj — search Indian court judgments in any language</title>
+  <meta name="description" content="Search Indian court judgments by meaning, in any language: English, Hindi, Hinglish, Tamil, Telugu, Marathi and more.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Oriya:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="search">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- ================= HOME (no query) ================= -->
+    <div id="home">
+      <section class="home-hero">
+        <div class="container">
+          <span class="kicker">Supreme Court · District courts · Indian languages</span>
+          <h1>Search court judgments in <em>any language</em>.</h1>
+          <p class="lede">Describe a legal issue in English, हिन्दी, Hinglish, தமிழ், తెలుగు or मराठी. Nyay Khoj finds the judgments that match its meaning, whatever language they were written in.</p>
+          <form class="searchbox" data-search role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input type="search" name="q" maxlength="300" autocomplete="off" placeholder="Describe the legal issue, e.g. bail rejected in a dowry death case" aria-label="Search judgments">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="try" id="try"></div>
+          <div class="stats-strip" id="stats"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head"><p class="eyebrow">Why Nyay Khoj</p><h2>Legal research without the language barrier</h2>
+            <p>Indian courts write in English and in regional languages, but search tools only match exact English words. Nyay Khoj searches by meaning instead.</p></div>
+          <div class="features">
+            <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></div>
+              <h3>Search in any language</h3><p>Type in English, Hindi, Hinglish, Tamil, Telugu or Marathi. Results come back in every language, ranked by meaning.</p></div>
+            <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M4 7l-2 6h6zM20 7l-2 6h6z"/></svg></div>
+              <h3>Judgments and official translations</h3><p>Supreme Court judgments alongside the court’s own translations, each linked to the authoritative English version.</p></div>
+            <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+              <h3>District court orders</h3><p>Original Hindi orders from district courts in Uttar Pradesh — searchable from English for the first time — with outcomes shown.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="container">
+          <div class="section-head"><p class="eyebrow">How it works</p><h2>Meaning, not keywords</h2></div>
+          <div class="steps">
+            <div class="step"><b>1</b><h3>Describe the issue</h3><p>Write it the way you would explain it to a colleague, in the language you think in.</p></div>
+            <div class="step"><b>2</b><h3>Matched by meaning</h3><p>BharatGen’s Param 2 Embedding model places your question and every judgment on the same map of meaning.</p></div>
+            <div class="step"><b>3</b><h3>Read the closest judgments</h3><p>Every result is a real judgment with a match-strength label and a link to the original — nothing is generated.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head"><p class="eyebrow">Coverage</p><h2>Languages in the collection</h2><p>Judgments and orders currently searchable, by the language they are written in.</p></div>
+          <div class="scripts" id="scripts"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= RESULTS (with query) ================= -->
+    <div id="results-view" hidden>
+      <div class="results-top">
+        <div class="container reading">
+          <form class="searchbox" data-search role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input type="search" name="q" maxlength="300" autocomplete="off" aria-label="Search judgments">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="filterbar" id="filterbar" aria-label="Filters">
+            <details class="dd" data-dd="langs"><summary>Language</summary><div class="dd-panel" id="p-langs"></div></details>
+            <details class="dd" data-dd="courts" id="dd-courts"><summary>Court</summary><div class="dd-panel" id="p-courts"></div></details>
+            <details class="dd" data-dd="acts"><summary>Law</summary><div class="dd-panel" id="p-acts"></div></details>
+            <details class="dd" data-dd="years"><summary>Year</summary><div class="dd-panel" id="p-years"></div></details>
+            <details class="dd" data-dd="options"><summary>Options</summary><div class="dd-panel" id="p-options">
+              <label class="toggle"><span>Understand Hinglish<small>Hindi typed in English letters, e.g. “zamanat”</small></span><input type="checkbox" id="opt-hinglish" checked></label>
+              <label class="toggle"><span>Compare with word-match search<small>See what exact-word search returns</small></span><input type="checkbox" id="opt-compare"></label>
+            </div></details>
+            <button type="button" class="text-btn clear-all" id="clear-all" hidden>Clear filters</button>
+          </div>
+        </div>
+      </div>
+      <div class="results-main">
+        <div class="container reading">
+          <div id="notice" class="notice" hidden></div>
+          <p class="summary-line" id="summary" aria-live="polite"></p>
+          <p class="also" id="also" hidden></p>
+          <div class="results" id="results"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head"><h2 id="drawer-title">Similar judgments in other languages</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script src="/static/site.js"></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

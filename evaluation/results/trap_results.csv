@@ -1,0 +1,9 @@
+tid,lang,query,topic_absent,strong_in_top5,notice_shown,labels,missing,passed
+t01,en,compensation for death in a plane crash,aviation accidents,0,True,Good Related Related Related Related,,True
+t02,hi,विमान दुर्घटना में मृत्यु का मुआवज़ा,aviation accidents,0,True,Good Related Related Related Related,,True
+t03,en,cryptocurrency exchange fraud,cryptocurrency,0,True,Related Related Related Related Related,cryptocurrency,True
+t04,hinglish,bitcoin dhokhadhadi ka case,cryptocurrency,0,True,Related Related Related Related Related,bitcoin (cryptocurrency),True
+t05,en,satellite launch contract dispute,space / satellites,0,True,Related Related Related Related Related,"satellite, launch",True
+t06,en,permission rules for flying drones,drones,0,True,Related Related Related Related Related,"flying, drones",True
+t07,hi,सरोगेसी समझौते का विवाद,surrogacy,0,True,Related Related Related Related Related,सरोगेसी,True
+t08,en,ragging of students in college hostel,ragging,0,True,Related Related Related Related Related,ragging,True

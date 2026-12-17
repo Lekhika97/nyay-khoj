@@ -1,0 +1,22 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# data that can be re-downloaded / rebuilt
+data/raw/
+data/processed/
+data/index/embed_cache.sqlite
+
+# keep the built index so the app (and demo mode) works straight after cloning:
+#   data/index/vectors.npy, meta.parquet, query_cache.npz, thresholds.json, term_dict.json, calls.log, spend_ledger.json
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

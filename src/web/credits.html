@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credits — Nyay Khoj</title>
+  <meta name="description" content="Data sources, model, open-source software and acknowledgements.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="credits">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="container reading">
+      <p class="eyebrow">Credits</p>
+      <h1>Credits and acknowledgements</h1>
+      <p>Nyay Khoj stands on public court data, an Indian AI model and open-source software. Thank you to everyone who made them available.</p>
+    </div></section>
+    <div class="container reading prose">
+
+      <h2>Model</h2>
+      <p><b>Param 2 Embedding</b> by <b>BharatGen</b> — the only AI model used in Nyay Khoj. Access was provided for the Embeddathon at Techfest, IIT Bombay.</p>
+
+      <h2>Data</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Source</th><th>What we use</th><th>Licence</th></tr></thead>
+        <tbody>
+          <tr><td><b>Indian Supreme Court Judgments</b>, Dattam Labs, via the AWS Open Data Registry</td><td>Supreme Court judgments (English), the court’s official regional-language translations, and metadata</td><td>CC BY 4.0</td></tr>
+          <tr><td><b>HLDC — Hindi Legal Documents Corpus</b>: Kapoor, Dhawan, Goel, Arjun, Agrawal, Agrawal, Bhattacharya, Kumaraguru and Modi, <i>Findings of ACL 2022</i>; distributed through the IL-TUR benchmark (Exploration Lab, IIT Kanpur)</td><td>A sample of 500 Hindi bail orders from Uttar Pradesh district courts</td><td>CC BY-NC 4.0 (non-commercial)</td></tr>
+          <tr><td><b>Supreme Court of India</b> — SUVAS translation programme</td><td>The official translations included in the dataset above</td><td>Judgments may be reproduced under Section 52(1)(q) of the Copyright Act, 1957</td></tr>
+        </tbody>
+      </table></div>
+      <p>Translations are for understanding; the English judgment is authoritative. Personal names in HLDC orders are masked by the corpus authors.</p>
+
+      <h2>Open-source software</h2>
+      <ul>
+        <li>FastAPI, Starlette and Uvicorn — web server</li>
+        <li>NumPy, pandas and PyArrow — vector search and data handling</li>
+        <li>PyMuPDF — PDF text extraction</li>
+        <li>rank-bm25 — the word-match baseline used for comparison</li>
+        <li>Hugging Face Hub client — dataset access</li>
+        <li>Streamlit — the prototype interface</li>
+        <li>Inter and Noto Sans typefaces (SIL Open Font License), served by Google Fonts</li>
+      </ul>
+
+      <h2>Team</h2>
+      <p>Nyay Khoj was designed and built by <b>Lekhika Malhotra</b> and <b>Zafri Ahmed Borboruah</b> for the BharatGen Param 2 Embeddathon, Techfest, IIT Bombay (December 2026).</p>
+
+      <h2>Thanks</h2>
+      <p>To BharatGen and the Techfest, IIT Bombay team for organising the Embeddathon and providing model access, and to the researchers and open-data maintainers whose work made a multilingual legal search possible.</p>
+
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/static/site.js"></script>
+
+</body>
+</html>

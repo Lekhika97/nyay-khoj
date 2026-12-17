@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find similar judgments — Nyay Khoj</title>
+  <meta name="description" content="Pick a judgment or paste text and find where courts decided the same issue — in other languages too.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Oriya:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="similar">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="container reading">
+      <p class="eyebrow">Find similar</p>
+      <h1>Where else was this decided?</h1>
+      <p>Choose a judgment, or paste text from any order, and see the most similar judgments — including ones written in other languages.</p>
+    </div></section>
+    <div class="results-main">
+      <div class="container reading">
+        <div class="tabs-inline" role="tablist">
+          <button type="button" class="on" data-mode="pick" role="tab" aria-selected="true">Choose a judgment</button>
+          <button type="button" data-mode="paste" role="tab" aria-selected="false">Paste text</button>
+        </div>
+        <div class="panel" id="mode-pick">
+          <label class="l" for="pick">Judgment</label>
+          <input id="pick" class="input" type="search" autocomplete="off" placeholder="Type a party name, e.g. Delhi Development Authority">
+          <ul id="pick-list" class="picklist" role="listbox" hidden></ul>
+          <label class="toggle" style="margin-top:10px"><span>Only show other languages</span><input type="checkbox" id="sim-other" checked></label>
+        </div>
+        <div class="panel" id="mode-paste" hidden>
+          <label class="l" for="paste">Text from an order or judgment (any language)</label>
+          <textarea id="paste" class="input" maxlength="3000" placeholder="Paste a paragraph…"></textarea>
+          <div style="margin-top:12px"><button type="button" class="btn btn-primary" id="paste-go">Find similar judgments</button></div>
+        </div>
+        <div id="sim-base"></div>
+        <p class="summary-line" id="sim-summary"></p>
+        <div class="results" id="sim-results"></div>
+      </div>
+    </div>
+  </main>
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head"><h2 id="drawer-title">Similar judgments in other languages</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+  <footer id="site-footer"></footer>
+  <script src="/static/site.js"></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
