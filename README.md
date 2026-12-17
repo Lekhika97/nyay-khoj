@@ -8,10 +8,9 @@ Built for the **BharatGen Param 2 Embeddathon** (Techfest, IIT Bombay, December 
 
 | | |
 |---|---|
-| **Live demo** | _[add link after deployment]_ |
-| **Presentation** | _[add Google Slides link]_ (or `extra/slides/`) |
-| **Demo video** | _[add link]_ |
-| **Team** | Lekhika Malhotra · Zafri Ahmed Borboruah |
+| **Live demo** | [nyay-khoj.onrender.com](https://nyay-khoj.onrender.com) (free hosting: the first visit may take about a minute to wake) |
+| **Demo video** | [Watch the 3-minute demo](https://drive.google.com/file/d/1UEVKINvLYaMCvIhGFsAdkk6R3G5CiiYA/view?usp=sharing) |
+| **Team** | Dr. Lekhika Malhotra · Dr. Zafri Ahmed Borboruah |
 
 ---
 
@@ -176,7 +175,7 @@ evaluation/          test queries, outputs and results
   topic_queries.csv, trap_queries.csv, results/
 data/index/          the built index (vectors, metadata, cached query vectors, thresholds, spend log)
 docs/                product, market, how it works, data, user manual, model calls, brand, demo queries
-extra/               slides, demo video, screenshots, market research report, submission answers
+extra/               screenshots, market research report, submission answers
 ```
 
 ## Documentation
@@ -192,7 +191,7 @@ extra/               slides, demo video, screenshots, market research report, su
 | [docs/DEMO_QUERIES.md](docs/DEMO_QUERIES.md) | 95 ready-made queries in 6 languages with results, and a demo script |
 | [docs/MODEL_CALLS.md](docs/MODEL_CALLS.md) | complete list of model calls, with counts and spend |
 | [docs/BRAND.md](docs/BRAND.md) | name, logo, colours, typography, voice |
-| [extra/](extra/) | slides, video, screenshots, full market research report, submission-form answers |
+| [extra/](extra/) | screenshots, full market research report, submission-form answers |
 
 ## Where it goes next
 
@@ -222,5 +221,5 @@ Nyay Khoj is a research aid, not legal advice. Translations are for understandin
 
 ## Team
 
-- **Lekhika Malhotra**
-- **Zafri Ahmed Borboruah**
+- **Dr. Lekhika Malhotra**
+- **Dr. Zafri Ahmed Borboruah**

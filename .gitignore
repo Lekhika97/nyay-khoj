@@ -20,3 +20,7 @@ data/index/embed_cache.sqlite
 .DS_Store
 .vscode/
 .idea/
+
+# slide decks stay on the laptop, not in the repo
+*.pptx
+*.key
