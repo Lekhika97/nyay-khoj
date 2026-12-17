@@ -4,9 +4,8 @@ Supporting material for the submission.
 
 | Item | Where | Status |
 |---|---|---|
-| **Presentation** | _[add Google Slides link, set to "Anyone with the link"]_ or a PDF/PPTX in [`slides/`](slides/) | to add after deployment |
-| **Demo video** | _[add link]_ | to add after deployment |
-| **Live demo** | _[add link]_ | to add after deployment |
+| **Demo video** | [Watch the 3-minute demo](https://drive.google.com/file/d/1UEVKINvLYaMCvIhGFsAdkk6R3G5CiiYA/view?usp=sharing) | done |
+| **Live demo** | [nyay-khoj.onrender.com](https://nyay-khoj.onrender.com) | done |
 | **Screenshots** | [`screenshots/`](screenshots/) | done |
 | **Market research report** (full, with sources) | [`market_research_report.md`](market_research_report.md); summary in [`../docs/MARKET.md`](../docs/MARKET.md) | done |
 | **Submission-form answers** | [`SUBMISSION_FORM.md`](SUBMISSION_FORM.md) | ready to paste |
