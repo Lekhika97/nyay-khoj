@@ -267,3 +267,11 @@
 {"ts": "2026-12-17T15:44:36", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}
 {"ts": "2026-12-17T16:07:17", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}
 {"ts": "2026-12-17T16:11:25", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}
+{"ts": "2026-12-17T16:57:50", "purpose": "query", "texts": 1, "tokens": 5, "credits": 0.0005}
+{"ts": "2026-12-17T16:57:52", "purpose": "query_expanded", "texts": 1, "tokens": 10, "credits": 0.001}
+{"ts": "2026-12-17T17:14:22", "purpose": "query", "texts": 1, "tokens": 108, "credits": 0.0108}
+{"ts": "2026-12-17T17:14:23", "purpose": "query", "texts": 1, "tokens": 92, "credits": 0.0092}
+{"ts": "2026-12-17T17:14:25", "purpose": "query", "texts": 1, "tokens": 73, "credits": 0.0073}
+{"ts": "2026-12-17T17:14:47", "purpose": "query", "texts": 1, "tokens": 102, "credits": 0.0102}
+{"ts": "2026-12-17T17:51:16", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}
+{"ts": "2026-12-17T18:06:19", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}

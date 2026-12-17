@@ -233,7 +233,8 @@
     $("#try").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) search(b.dataset.q); });
     $$(".dd").forEach((d) => d.addEventListener("toggle", () => { if (d.open) { closeDropdowns(d); placePanel(d); } }));
     document.addEventListener("click", (e) => { if (!e.target.closest(".dd")) closeDropdowns(); });
-    window.addEventListener("resize", () => closeDropdowns());
+    let lastW = window.innerWidth;   // iOS fires "resize" when the address bar hides while scrolling: ignore height-only changes
+    window.addEventListener("resize", () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; closeDropdowns(); } });
     $("#filterbar").addEventListener("scroll", () => closeDropdowns(), { passive: true });
     let t;
     const rerun = () => { updateFilterChips(); clearTimeout(t); t = setTimeout(() => search(st.q, false), 250); };
