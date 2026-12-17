@@ -1,0 +1,85 @@
+# CI for Nyay Khoj. Runs on every push and pull request.
+#   1. test:   install dependencies and run the end-to-end, UI and API tests (fake embedder: no API key, no credits)
+#   2. docker: build the production image from the Dockerfile, start it, and check the pages and API respond
+# Render is set to deploy only after these checks pass (render.yaml: autoDeployTrigger: checksPass).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: make setup
+
+      - name: Run tests (no API key needed)
+        run: make test
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t nyay-khoj .
+
+      - name: Start container (offline mode, no API key)
+        run: docker run -d --name app -p 7860:7860 nyay-khoj
+
+      - name: Wait for the app to be healthy
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:7860/api/health > /dev/null; then echo "up after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          docker logs app
+          exit 1
+
+      - name: Check pages and API
+        run: |
+          set -e
+          for path in / /similar /about /credits /terms /privacy /contact /static/styles.css /static/app.js; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:7860${path}")
+            echo "${path} -> ${code}"
+            test "$code" = "200"
+          done
+          # a prepared query must work offline (cached vector), with the honest notice for a topic we lack
+          curl -fsS "http://localhost:7860/api/search?q=cryptocurrency%20fraud" | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          assert d['results'], 'no results'
+          assert 'cryptocurrency' in d['topic']['missing'], d['topic']
+          assert all(r['strength'] != 'Strong' for r in d['results']), 'false Strong label'
+          print('offline search ok:', len(d['results']), 'results; notice for', d['topic']['missing'])
+          "
+          # find-similar uses stored vectors only
+          uid=$(curl -fsS http://localhost:7860/api/catalog | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['uid'])")
+          curl -fsS "http://localhost:7860/api/similar?uid=${uid}" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['results']; print('similar ok')"
+
+      - name: Memory use (Render free tier allows 512 MB)
+        if: always()
+        run: docker stats --no-stream app
+
+      - name: Container logs
+        if: always()
+        run: docker logs app | tail -n 50

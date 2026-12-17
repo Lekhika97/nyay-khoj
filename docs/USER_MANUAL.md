@@ -134,16 +134,50 @@ make web
 make test                          # end-to-end, Streamlit UI and API tests with a fake embedder
 ```
 
-### 7. Deploy (free options)
-**Hugging Face Spaces (Docker):**
-1. Create a new Space and choose *Docker*.
-2. Push this repository to it, or connect the GitHub repository.
-3. In *Settings → Secrets*, add `PARAM_API_KEY`. Optionally add `BUDGET_CAP` to protect credits.
-4. The included `Dockerfile` serves the app on port 7860.
-5. Without the secret, the app still runs in offline mode: prepared searches and Find similar.
-6. Open the Space URL in a private browser window to check it works without signing in.
+### 7. Deploy with CI/CD (free): GitHub → Render
 
-**Any container host** (Render, Railway, Fly.io): build the same Dockerfile and set `PARAM_API_KEY` and `PORT`.
+Every push to GitHub runs the checks, and if they pass, Render redeploys the app automatically.
+
+```
+git push ─► GitHub Actions (.github/workflows/ci.yml)
+              1. Tests: make setup + make test (fake embedder: no key, no credits)
+              2. Docker image: build the Dockerfile, start it, check every page, an offline search and find-similar
+           ─► both green? ─► Render rebuilds the image and redeploys (render.yaml: autoDeployTrigger: checksPass)
+```
+
+**What's in the repository:**
+- `.github/workflows/ci.yml`: the checks.
+- `render.yaml`: the Render service (free plan, Docker, Singapore region, health check `/api/health`, deploy only after checks pass).
+- `Dockerfile`: the production image (`src/` + `data/index/`).
+
+The API key is **not** in the repository; you set it once in Render.
+
+**One-time setup (about 10 minutes):**
+1. **Sign in** at render.com with GitHub. Allow Render to access the `nyay-khoj` repository; private repositories work.
+2. **Create the service:** *New → Blueprint*, pick `Lekhika97/nyay-khoj` and branch `main`. Render reads `render.yaml` and proposes the `nyay-khoj` web service.
+3. **Enter the key:** when asked for `PARAM_API_KEY`, paste the event key. Leave `BUDGET_CAP` at `73.5` (explained below). Click *Apply*.
+4. **Wait for the first deploy** (5–10 minutes). The app appears at `https://nyay-khoj.onrender.com`, or a similar name if that one is taken.
+5. **Check the trigger:** in the service's *Settings → Build & Deploy*, confirm **Auto-Deploy** is set to *After CI checks pass*. It comes from `render.yaml`; set it by hand if not.
+6. **Test it:** open the URL in a **private browser window**. Search `cryptocurrency fraud` (the notice must appear) and `दहेज से जुड़े मामलों में जमानत` (Strong matches).
+
+**Everyday use:**
+1. Commit and push to `main`.
+2. Watch the *Actions* tab on GitHub go green (about 5 minutes).
+3. Render redeploys within a few minutes.
+4. If a check fails, nothing is deployed, and the last good version stays live.
+
+**Things to know:**
+- **Sleep:** the free service sleeps after 15 minutes without visitors, and the next visit takes about a minute to wake it. **Open the site 1–2 minutes before a demo.**
+- **Memory:** the app uses about 260 MB of the free plan's 512 MB. The CI log prints the container's memory use on every run.
+- **Credits:**
+  - **The cap restarts with each container.** The app's spend ledger lives inside the container, so every deploy or wake-up restarts it at the committed value (~72.9 credits). `BUDGET_CAP=73.5` therefore allows about 0.6 credits, roughly 300 new searches, per container. Prepared searches cost nothing.
+  - **The search cache also resets** on restart.
+  - **Your real balance is tracked by BharatGen.**
+  - **Other protection:** each visitor is limited to 30 searches a minute.
+- **Turning off live search:** delete `PARAM_API_KEY` in Render. The app keeps running in offline mode.
+- **GitHub Actions minutes:** a private repository gets 2,000 free minutes a month (about 300 pushes); a public one gets unlimited minutes.
+
+**Other hosts:** the same Dockerfile runs on any container host (Google Cloud Run, Koyeb, Fly.io, Hugging Face Spaces with Docker): set `PARAM_API_KEY` and, if needed, `PORT`.
 
 ### Troubleshooting
 

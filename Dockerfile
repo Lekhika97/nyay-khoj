@@ -1,5 +1,5 @@
-# Nyay Khoj — web app (FastAPI + static frontend). Works on Hugging Face Spaces (Docker SDK, port 7860),
-# Render, Railway, Fly.io or any container host. Set PARAM_API_KEY as a secret for live search;
+# Nyay Khoj — web app (FastAPI + static frontend). Deployed on Render (render.yaml) after CI passes;
+# also works on Google Cloud Run, Koyeb, Fly.io, Hugging Face Spaces (Docker) or any container host. Set PARAM_API_KEY as a secret for live search;
 # without it the app runs in offline mode (prepared searches + "Find similar").
 FROM python:3.11-slim
 
@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 COPY data/index ./data/index
 
-# Hugging Face Spaces runs containers as a non-root user; make the cache/log folder writable
+# Run as a non-root user; make the cache/log folder writable
 RUN useradd -m -u 1000 user && chown -R user /app
 USER user
 

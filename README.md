@@ -1,5 +1,7 @@
 # Nyay Khoj · न्याय खोज
 
+[![CI](https://github.com/Lekhika97/nyay-khoj/actions/workflows/ci.yml/badge.svg)](https://github.com/Lekhika97/nyay-khoj/actions/workflows/ci.yml)
+
 **Search court judgments in any language.** Describe a legal issue in English, हिन्दी, Hinglish, தமிழ், తెలుగు or मराठी, and Nyay Khoj finds the judgments that match its *meaning*, whatever language they were written in. The collection covers Supreme Court judgments with their official translations, and original Hindi bail orders from Uttar Pradesh district courts.
 
 Built for the **BharatGen Param 2 Embeddathon** (Techfest, IIT Bombay, December 2026). **Param 2 Embedding is the only AI model in the product.** Every call is listed [below](#every-model-call).
@@ -91,7 +93,7 @@ make web                       # http://localhost:8000
 - **The built index is included** in `data/index/`, so the app works straight after cloning.
 - **Spending cap:** `BUDGET_CAP=74.8 make web` makes the app refuse any model call past that total spend.
 - **Streamlit version:** `make app` (http://localhost:8501) runs an older Streamlit version as a fallback.
-- **Deployment:** a Dockerfile is included (Hugging Face Spaces, port 7860; set `PARAM_API_KEY` as a secret).
+- **Deployment (CI/CD):** every push runs the tests and builds the Docker image on GitHub Actions; if both pass, Render redeploys automatically (`render.yaml`, free plan). Set `PARAM_API_KEY` in Render, never in the repository. Setup: [docs/USER_MANUAL.md §7](docs/USER_MANUAL.md).
 - **More:** building the index from scratch, evaluation and tests are in [docs/USER_MANUAL.md](docs/USER_MANUAL.md).
 
 ```bash
@@ -154,7 +156,9 @@ README.md            this file
 .gitignore           lists .env
 requirements.txt
 Makefile             every command, one target per task
-Dockerfile           web app container (Hugging Face Spaces / any host)
+Dockerfile           web app container (Render, or any container host)
+render.yaml          Render service: free plan, deploys after CI passes
+.github/workflows/   CI: tests + Docker image check on every push
 src/                 all code
   api.py             FastAPI app: search, compare, similar, catalog endpoints + static site
   web/               front end (HTML, CSS, vanilla JS): search, find similar, about, terms, privacy, credits

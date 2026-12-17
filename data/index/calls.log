@@ -265,3 +265,5 @@
 {"ts": "2026-12-17T15:20:23", "purpose": "query", "texts": 1, "tokens": 7, "credits": 0.0007}
 {"ts": "2026-12-17T15:20:24", "purpose": "query", "texts": 1, "tokens": 9, "credits": 0.0009}
 {"ts": "2026-12-17T15:44:36", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}
+{"ts": "2026-12-17T16:07:17", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}
+{"ts": "2026-12-17T16:11:25", "purpose": "healthcheck", "texts": 1, "tokens": 2, "credits": 0.0002}

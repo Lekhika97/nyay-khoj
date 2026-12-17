@@ -89,7 +89,7 @@ Steps, all deterministic:
   - at most 30 model-calling searches per visitor per minute;
   - queries are capped at 300 characters and pasted text at 3,000;
   - the budget cap applies to every call.
-- **Deployment:** the `Dockerfile` copies `src/` and `data/index/` and serves on port 7860 (Hugging Face Spaces). The API key is a server-side secret and never reaches the browser.
+- **Deployment:** the `Dockerfile` copies `src/` and `data/index/` and serves on `$PORT` (default 7860). **CI/CD:** every push runs the tests and a Docker smoke test on GitHub Actions (`.github/workflows/ci.yml`); when both pass, Render redeploys the free web service described in `render.yaml`. The API key is a server-side secret set in Render; it never reaches the repository or the browser.
 
 ## 7. Online and offline modes
 

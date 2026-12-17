@@ -1,0 +1,23 @@
+# Render Blueprint for Nyay Khoj (https://render.com/docs/blueprint-spec)
+# One free web service built from the Dockerfile. Render redeploys on every push to main,
+# but only after the GitHub checks (.github/workflows/ci.yml: tests + Docker image) pass.
+services:
+  - type: web
+    name: nyay-khoj
+    runtime: docker
+    plan: free
+    region: singapore            # closest Render region to India
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      # Set the value in the Render dashboard when prompted (never commit it).
+      # Without it the app runs in offline mode: prepared searches and Find similar still work.
+      - key: PARAM_API_KEY
+        sync: false
+      # Hard stop for model calls. The spend ledger restarts at the committed value (~72.9 credits)
+      # each time the container starts, so this allows ~0.6 credits (~300 new searches) per container.
+      - key: BUDGET_CAP
+        value: "73.5"

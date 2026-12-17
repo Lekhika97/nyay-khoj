@@ -45,7 +45,8 @@ class Index:
         qc = folder / "query_cache.npz"
         if qc.exists():
             z = np.load(qc, allow_pickle=False)
-            self.qcache = {q: z["vectors"][i] for i, q in enumerate(z["queries"])}
+            vecs = z["vectors"]          # read the array once (z["vectors"] re-reads the whole file on every access)
+            self.qcache = {str(q): vecs[i] for i, q in enumerate(z["queries"])}
 
     # ---------- query vectors ----------
     def query_vector(self, query, use_hinglish=True):
