@@ -43,10 +43,11 @@
 
       <h2>How it works</h2>
       <p>Each judgment is represented by its headnote or opening passage. BharatGen’s <b>Param 2 Embedding</b> model turns that text — and your search — into a numerical representation of its meaning, so that the same legal idea lands in the same place whether it is written in English, Hindi or Tamil. Nyay Khoj then ranks judgments by how close they are to your search, applies your filters, and checks whether each judgment actually mentions what you searched for, in any language. A result is labelled <i>Strong</i> only when it does and closely matches the meaning; <i>Good</i> when it mentions the main topic; and <i>Related</i> when it is only similar in meaning. If the collection has nothing on your topic, Nyay Khoj tells you so.</p>
-      <p>Param 2 Embedding is the only AI model used. Text extraction, filters and the Hinglish dictionary are ordinary, deterministic code.</p>
+      <p>Param 2 Embedding is the only AI model used. Text extraction, filters, the topic check and the Hinglish dictionary are ordinary, deterministic code.</p>
 
       <h2>How well it works</h2>
-      <p>Across 1,207 Supreme Court judgments with official translations in nine Indian languages, Nyay Khoj ranked the correct translation first about 72% of the time, compared with 2–3% for exact-word search. On 35 lawyer-style questions judged by people, 72% of its top five results were relevant, against 37% for exact-word search — and about two of every five top results were relevant judgments in a different language from the question.</p>
+      <p>Across 1,207 Supreme Court judgments with official translations in nine Indian languages, Nyay Khoj ranked the correct translation first about 72% of the time, compared with 2–3% for exact-word search on the words alone. On 35 lawyer-style questions judged by people, 77% of its top five results were relevant, against 41% for exact-word search. About two of every five top results were relevant judgments in a different language from the question; exact-word search found almost none (0.17 per question, against 1.9).</p>
+      <p>When Nyay Khoj labelled a result <i>Strong</i>, it was relevant 89% of the time. On eight test searches about topics the collection does not cover, such as cryptocurrency or drones, it said so every time instead of showing a false match.</p>
 
       <h2>Limitations</h2>
       <ul>
