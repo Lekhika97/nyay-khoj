@@ -214,6 +214,7 @@ The reasoning and numbers are in [docs/MARKET.md](docs/MARKET.md).
 - **Supreme Court judgments and official translations:** *Indian Supreme Court Judgments*, AWS Open Data Registry (Dattam Labs), **CC-BY-4.0**.
 - **District court orders:** *HLDC: Hindi Legal Documents Corpus* (Kapoor et al., Findings of ACL 2022), via the IL-TUR benchmark (Exploration Lab, IIT Kanpur). **CC-BY-NC 4.0**: non-commercial research and demonstration only. Names are masked in the source.
 - **Model:** BharatGen **Param 2 Embedding**.
+- **Open-source libraries:** NumPy, pandas and PyArrow (vector search, data) · PyMuPDF (PDF text extraction) · FastAPI, Uvicorn and httpx (web app) · Streamlit (fallback app) · rank-bm25 (keyword-search baseline, comparison only) · Requests, python-dotenv, tqdm · huggingface_hub (dataset download only, no models). Each is used under its own open-source licence.
 - **Fonts:** Inter and Noto Sans (Google Fonts, SIL OFL).
 - **Code:** MIT (see [LICENSE](LICENSE)).
 
